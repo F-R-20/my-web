@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>支付页面</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入二维码生成库 -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js"></script>
+</head>
+
+<body>
+    <!-- 二维码展示页 -->
+    <div id="qrcodePage" class="min-h-screen flex flex-col items-center justify-center bg-gray-50 p-4">
+        <h2 class="text-2xl font-bold text-gray-800 mb-8">扫码支付</h2>
+        <!-- 二维码容器 -->
+        <!-- 把原来的二维码容器替换成图片 -->
+        <div id="qrcode" class="w-64 h-64 border p-2 bg-white rounded-lg mb-6">
+            <!-- 这里用在线生成的支付成功页跳转二维码 -->
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=pay_success" alt="支付二维码"
+                class="w-full h-full">
+        </div>
+        <p class="text-gray-500">扫码后完成支付查看结果</p>
+    </div>
+
+    <!-- 支付成功页（默认隐藏）
+    <div id="successPage" class="hidden min-h-screen flex flex-col items-center justify-center bg-green-50 p-4">
+        <div class="w-20 h-20 rounded-full bg-green-500 flex items-center justify-center mb-6">
+            <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+            </svg>
+        </div>
+        <h2 class="text-3xl font-bold text-green-600 mb-4">支付成功</h2>
+        <p class="text-gray-600 mb-8">您的交易已完成</p>
+        <button onclick="backToQrcode()"
+            class="px-6 py-3 bg-green-500 text-white rounded-lg hover:bg-green-600 transition">
+            返回重新扫码
+        </button>
+    </div> -->
+
+    <script>
+        // 生成二维码（内容为支付成功页跳转标识）
+        const qrcodeContainer = document.getElementById('qrcode');
+        // 二维码内容：扫码后触发成功页
+        QRCode.toCanvas(qrcodeContainer, 'pay_success', {
+            width: 240,
+            margin: 1
+        }, (error) => {
+            if (error) console.error(error)
+        });
+
+        // 模拟扫码检测（实际场景可替换为后端接口判断）
+        let scanTimer = setInterval(() => {
+            // 模拟：用户扫码后切换页面
+            // 实际开发中：通过扫码跳转链接/接口回调触发
+            // if (confirm('扫码成功！')) {
+            //     clearInterval(scanTimer);
+            //     showSuccessPage();
+            // }
+            setTimeout(() => {
+            window.location.href = '../html/pay.html';
+        })
+
+        }, 3000);
+        
+        // 显示支付成功页
+        // function showSuccessPage() {
+        //     document.getElementById('qrcodePage').classList.add('hidden');
+        //     document.getElementById('successPage').classList.remove('hidden');
+        // }
+
+        // 返回扫码页
+        // function backToQrcode() {
+        //     document.getElementById('successPage').classList.add('hidden');
+        //     document.getElementById('qrcodePage').classList.remove('hidden');
+        //     重启扫码模拟
+        //     scanTimer = setInterval(() => {
+        //         if (confirm('扫码成功！')) {
+        //             clearInterval(scanTimer);
+        //             showSuccessPage();
+        //         }
+        //     }, 3000);
+        // }
+    </script>
+</body>
+
+</html>

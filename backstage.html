@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>妆ciallo-后台管理系统</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #f5f7fa;
+        }
+        .chart-container {
+            position: relative;
+            height: 280px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- 顶部导航栏 -->
+    <header class="bg-white shadow-sm border-b">
+        <div class="flex items-center justify-between px-4 py-3">
+            <div class="flex items-center space-x-6">
+                <h1 class="text-2xl font-bold text-blue-600">后台管理</h1>
+                <nav class="flex space-x-6 text-gray-600">
+                    <a href=" " class="flex items-center px-2 py-1 border-b-2 border-blue-600 text-blue-600 font-medium">
+                        <i class="fa fa-home mr-1"></i> 后台首页
+                    </a >
+                    <a href="#" class="flex items-center px-2 py-1 hover:text-blue-600">
+                        <i class="fa fa-user mr-1"></i> 用户管理
+                    </a >
+                    <a href="#" class="flex items-center px-2 py-1 hover:text-blue-600">
+                        <i class="fa fa-list-alt mr-1"></i> 订单管理
+                    </a >
+                    <a href="#" class="flex items-center px-2 py-1 hover:text-blue-600">
+                        <i class="fa fa-th mr-1"></i> 商品管理
+                    </a >
+                </nav>
+            </div>
+            <div class="flex items-center space-x-4">
+                <span class="text-gray-700">admin</span>
+                <button class="text-gray-600 hover:text-red-500">
+                    <a href="../html/index1.html"><i class="fa fa-power-off mr-1"></i> 退出</a>
+                    
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="container mx-auto px-4 py-6">
+        <div class="grid grid-cols-12 gap-6">
+            <!-- 左侧：管理员信息 + 商品表格 -->
+            <div class="col-span-12 lg:col-span-3 space-y-6">
+                <!-- 管理员卡片 -->
+                <div class="bg-white p-5 rounded-lg shadow-sm">
+                    <div class="flex flex-col items-center mb-4">
+                        <div class="w-24 h-24 rounded-full bg-blue-100 flex items-center justify-center mb-3">
+                            <i class="fa fa-user-circle text-6xl text-blue-500"></i>
+                        </div>
+                        <h2 class="text-xl font-bold">妆ciallo</h2>
+                        <p class="text-gray-500 text-sm">超级管理员</p >
+                    </div>
+                    <div class="space-y-2 text-sm text-gray-600">
+                        <div class="flex justify-between">
+                            <span>上次登录时间:</span>
+                            <span>2023-10-20</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>上次登录地点:</span>
+                            <span>辽宁 大连</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 商品销售表格 -->
+                <div class="bg-white p-4 rounded-lg shadow-sm overflow-x-auto">
+                    <table class="w-full text-sm text-left">
+                        <thead class="bg-gray-50 text-gray-600">
+                            <tr>
+                                <th class="px-2 py-2">商品id</th>
+                                <th class="px-2 py-2">今日购买</th>
+                                <th class="px-2 py-2">本月购买</th>
+                                <th class="px-2 py-2">总购买</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200">
+                            <tr><td class="px-2 py-2">460296</td><td class="px-2 py-2">847.2</td><td class="px-2 py-2">3409.4</td><td class="px-2 py-2">18730.5</td></tr>
+                            <tr><td class="px-2 py-2">430291</td><td class="px-2 py-2">459.3</td><td class="px-2 py-2">1409.4</td><td class="px-2 py-2">5370.5</td></tr>
+                            <tr><td class="px-2 py-2">453287</td><td class="px-2 py-2">759.3</td><td class="px-2 py-2">2409.4</td><td class="px-2 py-2">13730.5</td></tr>
+                            <tr><td class="px-2 py-2">470294</td><td class="px-2 py-2">847.2</td><td class="px-2 py-2">3409.4</td><td class="px-2 py-2">18730.5</td></tr>
+                            <tr><td class="px-2 py-2">430291</td><td class="px-2 py-2">59.3</td><td class="px-2 py-2">409.4</td><td class="px-2 py-2">1730.5</td></tr>
+                            <tr><td class="px-2 py-2">443308</td><td class="px-2 py-2">1847.2</td><td class="px-2 py-2">6409.4</td><td class="px-2 py-2">4852.5</td></tr>
+                            <tr><td class="px-2 py-2">410341</td><td class="px-2 py-2">759.3</td><td class="px-2 py-2">2409.4</td><td class="px-2 py-2">13842.7</td></tr>
+                            <tr><td class="px-2 py-2">460296</td><td class="px-2 py-2">1847.2</td><td class="px-2 py-2">4409.4</td><td class="px-2 py-2">38732.5</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 中间：本周用户统计图表 + 近3年月度收入对比 -->
+            <div class="col-span-12 lg:col-span-6 space-y-6">
+                <!-- 本周用户统计 -->
+                <div class="bg-white p-5 rounded-lg shadow-sm">
+                    <h3 class="text-lg font-semibold mb-4 text-gray-700">本周用户统计</h3>
+                    <div class="chart-container">
+                        <canvas id="userChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- 近3年月度销售收入对比 -->
+                <div class="bg-white p-5 rounded-lg shadow-sm">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-lg font-semibold text-gray-700">近3年月度销售收入对比</h3>
+                        <div class="flex space-x-2 text-gray-500">
+                            <i class="fa fa-th-large"></i>
+                            <i class="fa fa-list"></i>
+                            <i class="fa fa-file-text-o"></i>
+                            <i class="fa fa-arrows-v"></i>
+                            <i class="fa fa-bar-chart"></i>
+                            <i class="fa fa-refresh"></i>
+                            <i class="fa fa-download"></i>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右侧：支付订单情况 -->
+            <div class="col-span-12 lg:col-span-3 space-y-6">
+                <div class="bg-white p-5 rounded-lg shadow-sm">
+                    <h3 class="text-lg font-semibold mb-4 text-gray-700">支付订单情况</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center p-3 bg-teal-50 rounded">
+                            <div class="w-8 h-8 rounded-full bg-teal-500 flex items-center justify-center text-white mr-3">
+                                <i class="fa fa-check"></i>
+                            </div>
+                            <div>
+                                <p class="text-xl font-bold">¥900</p >
+                                <p class="text-sm text-gray-500">今日支付订单</p >
+                            </div>
+                        </div>
+                        <div class="flex items-center p-3 bg-teal-50 rounded">
+                            <div class="w-8 h-8 rounded-full bg-teal-500 flex items-center justify-center text-white mr-3">
+                                <i class="fa fa-check"></i>
+                            </div>
+                            <div>
+                                <p class="text-xl font-bold">¥5600</p >
+                                <p class="text-sm text-gray-500">本周支付订单</p >
+                            </div>
+                        </div>
+                        <div class="flex items-center p-3 bg-teal-50 rounded">
+                            <div class="w-8 h-8 rounded-full bg-teal-500 flex items-center justify-center text-white mr-3">
+                                <i class="fa fa-check"></i>
+                            </div>
+                            <div>
+                                <p class="text-xl font-bold">¥20300</p >
+                                <p class="text-sm text-gray-500">本月支付订单</p >
+                            </div>
+                        </div>
+                        <div class="flex items-center p-3 bg-blue-50 rounded">
+                            <div class="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center text-white mr-3">
+                                <i class="fa fa-shopping-bag"></i>
+                            </div>
+                            <div>
+                                <p class="text-xl font-bold">¥1300</p >
+                                <p class="text-sm text-gray-500">今日待支付订单</p >
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // 本周用户统计图表
+        const userCtx = document.getElementById('userChart').getContext('2d');
+        new Chart(userCtx, {
+            type: 'bar',
+            data: {
+                labels: ['周日', '周一', '周二', '周三', '周四', '周五', '周六'],
+                datasets: [
+                    {
+                        label: '新增用户',
+                        data: [500, 200, 350, 100, 50, 200, 400],
+                        backgroundColor: '#4169e1',
+                        barPercentage: 0.5,
+                        categoryPercentage: 0.7
+                    },
+                    {
+                        label: '活跃用户',
+                        data: [2000, 1400, 1300, 1000, 1500, 1500, 2000],
+                        backgroundColor: '#88d866',
+                        barPercentage: 0.5,
+                        categoryPercentage: 0.7
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 2200,
+                        ticks: { stepSize: 500 }
+                    }
+                },
+                plugins: {
+                    legend: { position: 'top' }
+                }
+            }
+        });
+
+        // 近3年月度销售收入对比图表
+        const revenueCtx = document.getElementById('revenueChart').getContext('2d');
+        new Chart(revenueCtx, {
+            type: 'line',
+            data: {
+                labels: ['1月', '2月', '3月', '4月', '5月'],
+                datasets: [
+                    {
+                        label: '2026年',
+                        data: [1600, 1900, 2000, 1700],
+                        borderColor: '#4169e1',
+                        backgroundColor: 'rgba(65, 105, 225, 0.1)',
+                        tension: 0.3,
+                        pointRadius: 6,
+                        pointBackgroundColor: '#4169e1'
+                    },
+                    {
+                        label: '2025年',
+                        data: [1700, 2100, 1700, 1600],
+                        borderColor: '#88d866',
+                        backgroundColor: 'rgba(136, 216, 102, 0.1)',
+                        tension: 0.3,
+                        pointRadius: 6,
+                        pointBackgroundColor: '#88d866'
+                    },
+                    {
+                        label: '2024年',
+                        data: [1500, 1900, 1610, 1500],
+                        borderColor: '#f7c342',
+                        backgroundColor: 'rgba(247, 195, 66, 0.1)',
+                        tension: 0.3,
+                        pointRadius: 6,
+                        pointBackgroundColor: '#f7c342'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 2200,
+                        ticks: { stepSize: 300 }
+                    }
+                },
+                plugins: {
+                    legend: { position: 'top' }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

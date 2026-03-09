@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>妆ciallo登陆页面</title>
+    <link rel="stylesheet" href="../css/login.css">
+</head>
+
+<body>
+    <div class="content" >
+        <div class="login-wrapper">
+            <div class="left-img" >
+                <div class="glass">
+                    <div class="tips">
+                        <div class="title">
+                            妆ciallo
+                        </div>
+                        <div>
+                            <h1>从现实，奔赴次元世界 ~</h1>
+                            <span>用妆容，连接每一热爱二次元的你！</span>
+                            <span>我们邀请您加入</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="right-login-form" >
+                <div class="form-wrapper" id="form">
+                    <h1>登  录</h1>
+
+                    <div class="input-items">
+                        <span class="input-tips">
+                            账号
+                        </span>
+                        <input type="text" class="inputs" placeholder="请输入您的账号">
+                    </div>
+                    <div class="input-items">
+                        <span class="input-tips">
+                            密码：
+                        </span>
+                        <input type="password" class="inputs" placeholder="请输入您的密码">
+                        <span class="forgot">忘记密码？</span>
+                    </div>
+                    <a href="../html/index1.html"><button class="btn">登录</button></a href="../html/index.html">
+                    <div class="signup-tips">
+                        <span>没有账号？</span>
+                        <a href="../html/regist.html"><span>注册</span></a>
+                    </div>
+                    <div class="other-login">
+                        <div class="divider">
+                            <span class="line"></span>
+                            <span class="divider-text">or</span>
+                            <span class="line"></span>
+                        </div>
+                        <div class="other-login-wrapper">
+                            <div class="other-login-item">
+                                <img src="../image/QQ.png" alt="">
+
+                            </div>
+                            <div class="other-login-item">
+                                <img src="../image/Wechat.png" alt="">
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <script>
+        document.getElementById('form').addEventListener('btn', function (e) {
+            e.preventDefault();
+            alert('登录成功，欢迎来到妆ciallo！');
+            this.reset();
+            setTimeout(()=>{
+                window.location.href='../html/index1.html';
+            })
+        });
+    </script>
+    
+</body>
+
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>妆ciallo 客服</title>
+    <link rel="stylesheet" href="../../bootstrap/css/bootstrap.min.css">
+    <script src="../../../jquery/jquery.min.js"></script>
+    <script src="../../bootstrap/js/bootstrap.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "微软雅黑", sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            max-width:100%;
+            margin:0 auto;
+            padding-bottom:40px
+        }
+
+        /* 顶部导航栏 */
+        .header {
+            background-color: #3cb371;
+            color: white;
+            padding: 12px 15px;
+            display: flex inline-block;
+            
+            align-items: center;
+            gap: 20px;
+        }
+
+        .header .back {
+            cursor: pointer;
+        }
+
+        .btn {
+            width: 5%;
+            height: 40px;
+            background-color: rgb(19, 148, 60);
+            border: 0;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 13px;
+            margin: 10px 0;
+            /*  鼠标放上变小手 */
+            cursor: pointer;
+        }
+
+        .title {
+            text-align: center;
+            font-size: 30px;
+            font-family: "仿宋";
+            font-weight: bolder;
+            margin-bottom: 10px;
+            color: #fff;
+        } 
+        
+
+        /* 聊天容器 */
+        .chat-container {
+            height: calc(100vh - 120px);
+            overflow-y: auto;
+            padding: 15px;
+            background-color: #f0f0eb;
+        }
+
+        /* 消息气泡通用样式 */
+        .message {
+            display: flex;
+            margin-bottom: 15px;
+            max-width: 70%;
+        }
+
+        /* 客服消息（左侧） */
+        .message.service {
+            flex-direction: row;
+        }
+
+        .message.service .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+            background-color: #e0e0e0;
+            overflow: hidden;
+        }
+
+        .message.service .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .message.service .content {
+            background-color: white;
+            padding: 10px 12px;
+            border-radius: 8px;
+            line-height: 1.5;
+            position: relative;
+        }
+
+        /* 用户消息（右侧） */
+        .message.user {
+            flex-direction: row-reverse;
+            margin-left: auto;
+        }
+
+        .message.user .content {
+            background-color: #95ec69;
+            padding: 10px 12px;
+            border-radius: 8px;
+            line-height: 1.5;
+            color: #333;
+        }
+
+        /* 输入框区域 */
+        .input-area {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background-color: white;
+            padding: 10px 15px;
+            display: flex;
+            align-items: center;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .input-area input {
+            flex: 1;
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .input-area button {
+            margin-left: 10px;
+            padding: 10px 20px;
+            background-color: #3cb371;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+
+        <span class="back ">
+            <a href="../html/index1.html">
+                <button class="btn"><span class="glyphicon glyphicon-arrow-left">
+                    </span> 返回</button>
+                </a>
+        </span>
+        <span class="title">妆ciallo客服</span>
+    </div>
+
+    <div class="chat-container" id="chatContainer">
+        <!-- 初始客服消息 -->
+        <div class="message service">
+            <div class="avatar">
+                <img src="https://picsum.photos/40/40" alt="客服头像">
+            </div>
+            <div class="content">你好~欢迎咨询妆ciallo！</div>
+        </div>
+    </div>
+
+    <div class="input-area">
+        <input type="text" id="messageInput" placeholder="输入消息...">
+        <button id="sendBtn">发送</button>
+    </div>
+
+    <script>
+        const chatContainer = document.getElementById('chatContainer');
+        const messageInput = document.getElementById('messageInput');
+        const sendBtn = document.getElementById('sendBtn');
+
+        // 发送用户消息
+        function sendMessage() {
+            const text = messageInput.value.trim();
+            if (!text) return;
+
+            // 渲染用户消息
+            const userMsg = `
+                <div class="message user">
+                    <div class="content">${text}</div>
+                </div>
+            `;
+            chatContainer.insertAdjacentHTML('beforeend', userMsg);
+            messageInput.value = '';
+            chatContainer.scrollTop = chatContainer.scrollHeight; // 滚动到底部
+
+            // 模拟客服回复（延迟1秒）
+            setTimeout(() => {
+                const serviceMsg = `
+                    <div class="message service">
+                        <div class="avatar">
+                            <img src="https://picsum.photos/40/40" alt="客服头像">
+                        </div>
+                        <div class="content">收到啦，马上为你处理~</div>
+                    </div>
+                `;
+                chatContainer.insertAdjacentHTML('beforeend', serviceMsg);
+                chatContainer.scrollTop = chatContainer.scrollHeight;
+            }, 1000);
+        }
+
+        // 绑定发送事件
+        sendBtn.addEventListener('click', sendMessage);
+        messageInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+    </script>
+</body>
+
+</html>

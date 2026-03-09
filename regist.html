@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>妆ciallo注册页面</title>
+    <link rel="stylesheet" href="../css/regist.css">
+    <script src="https://imgcache.qq.com/qcloud/cloudbase-js-sdk/2.0.0/cloudbase.full.js"></script>
+</head>
+
+<body>
+    <div class="content">
+        <div class="login-wrapper">
+            <div class="left-img">
+                <div class="glass">
+                    <div class="tips">
+                        <div class="title">
+                            妆ciallo
+                        </div>
+                        <div>
+                            <h1>从现实，奔赴次元世界 ~</h1>
+                            <span>用妆容，连接每一热爱二次元的你！</span>
+                            <span>我们邀请您加入</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="right-login-form">
+                <div class="form-wrapper">
+                    <h1>注 册</h1>
+                    <form id="registrationForm" onsubmit="return handleRegister()"></form>
+                    <div class="input-items">
+                        <span class="input-tips">
+                            <label for="username">账号:</label>
+                        </span>
+                        <input type="text" class="inputs" placeholder="请输入您的账号">
+                    </div>
+                    <div class="input-items">
+                        <span class="input-tips">
+                            <label for="password">密码：</label>
+                        </span>
+                        <input type="password" class="inputs" placeholder="请输入您的密码">
+                    </div>
+                    <div>
+                        <span class="input-tips">
+                            <label for="confirm-password">确认密码：</label>
+                        </span>
+                        <input type="password" class="inputs" placeholder="请重新输入您的密码">
+                    </div>
+                    <div>
+                        <label><input type="checkbox" name="check1" value="1">
+                            我已阅读并同意《会员注册协议》和《隐私政策》
+                        </label>
+                    </div>
+                    <a href="../html/login.html"><button class="btn ">注册</button></a href="../html/index.html">
+                    </form>
+                    <div class="signup-tips">
+                        <span>已有账号？</span>
+                        <a href="../html/login.html"><span>登录</span></a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <script>
+        // 初始化云开发（替换成你的环境ID）
+        const app = cloudbase.init({
+            env: 'my-art-share-8grd0xuna7c4efde'   // ⚠️ 这里改成你在控制台看到的环境ID
+        });
+        const auth = app.auth();  // 拿出“登录”工具
+
+        // 监听注册表单提交
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();  // 阻止页面刷新
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const errorEl = document.getElementById('errorMsg');
+
+            // 简单检查密码长度
+            if (password.length < 6) {
+                errorEl.textContent = '密码至少6位';
+                return;
+            }
+
+            try {
+                // 调用云开发的注册方法
+                await auth.signUpWithEmailAndPassword(email, password);
+                alert('注册成功！即将跳转到登录页');
+                window.location.href = 'login.html';  // 注册成功后跳到登录页
+            } catch (error) {
+                console.error('注册失败', error);
+                errorEl.textContent = error.message;  // 显示错误原因
+            }
+        });
+    </script>
+
+</body>
+
+</html>

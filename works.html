@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>作品展示 | 妆ciallo</title>
+    <link rel="stylesheet" href="../../bootstrap/css/bootstrap.min.css">
+    <script src="../../../jquery/jquery.min.js"></script>
+    <script src="../../bootstrap/js/bootstrap.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+
+        body {
+            background: #fdf6fb;
+            padding: 0px;
+        }
+
+        .page-title {
+            text-align: center;
+            font-size: 26px;
+            color: #ff5799;
+            margin: 20px 0 30px;
+        }
+
+        .portfolio-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .portfolio-item {
+            background: #fff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+            transition: transform 0.3s ease;
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-6px);
+        }
+
+        .portfolio-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .portfolio-info {
+            padding: 16px;
+        }
+
+        .portfolio-name {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .portfolio-desc {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .portfolio-tags {
+            margin-top: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .tag {
+            background: #ffebf7;
+            color: #ff5799;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-default">
+        <div class="container-fluid">
+            <!-- Brand and toggle get grouped for better mobile display -->
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse"
+                    data-target="#bs-example-navbar-collapse-1" aria-expanded="false">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="#">妆ciallo <span class="glyphicon glyphicon-heart-empty"></span>
+                </a>
+            </div>
+
+            <!-- Collect the nav links, forms, and other content for toggling -->
+            <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+                <ul class="nav navbar-nav">
+                    <li><a href="../html/index1.html"> <span class="glyphicon glyphicon-home"></span> 首页</a></li>
+                    <li ><a href="../html/zhuangniang.html"><span
+                                class="glyphicon glyphicon-star-empty"></span> 妆娘</a></li>
+                    <li class="active"><a href="../html/works.html"><span class="glyphicon glyphicon-picture"></span> 设计作品</a></li>
+                    <li><a href="../html/reserved.html"><span class="glyphicon glyphicon-open-file"></span> 预约</a></li>
+                    <li><a href="../html/chat.html"><span class="glyphicon glyphicon-phone-alt"></span> 客服</a></li>
+
+
+                    <!-- <li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button"
+                                    aria-haspopup="true" aria-expanded="false">Dropdown <span class="caret"></span></a>
+                                <ul class="dropdown-menu">
+                                    <li><a href="#">Action</a></li>
+                                    <li><a href="#">Another action</a></li>
+                                    <li><a href="#">Something else here</a></li>
+                                    <li role="separator" class="divider"></li>
+                                    <li><a href="#">Separated link</a></li>
+                                    <li role="separator" class="divider"></li>
+                                    <li><a href="#">One more separated link</a></li>
+                                </ul>
+                            </li> -->
+                </ul>
+                <form class="navbar-form navbar-left">
+                    <div class="form-group">
+                        <input type="text" class="form-control" placeholder="Search">
+                    </div>
+                    <button type="submit" class="btn btn-default">查询 <span
+                            class="glyphicon glyphicon-search"></span></button>
+                </form>
+                <ul class="nav navbar-nav navbar-right">
+                    <li><a id="time_span"></a></li>
+                    <li><a href="../html/login.html">登录 <span class="glyphicon glyphicon-user"></span></a></li>
+                    <li><a href="../html/regist.html">注册 <span class="glyphicon glyphicon-envelope"></span></a>
+                    </li>
+                    <li><a href="../html/backstage.html">后台管理<span class="glyphicon glyphicon-user"></span></a></li>
+                    <!-- <li class="dropdown">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true"
+                            aria-expanded="false">Dropdown <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+
+                            <li><a href="#">Action</a></li>
+                            <li><a href="#">Another action</a></li>
+                            <li><a href="#">Something else here</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="#">Separated link</a></li>
+                        </ul>
+                    </li> -->
+                </ul>
+            </div><!-- /.navbar-collapse -->
+        </div><!-- /.container-fluid -->
+
+    </nav>
+
+    <h2 class="page-title">🧩 妆造创意作品展示</h2>
+
+    <div class="portfolio-container">
+
+        <div class="portfolio-item">
+            <img class="portfolio-img" src="../image/zhuangzao1.png">
+            <div class="portfolio-info">
+                <div class="portfolio-name">妆造彩绘</div>
+                <div class="portfolio-desc">二次元妆容，贴合角色形象</div>
+                <div class="portfolio-tags">
+                    <span class="tag">手绘设计</span>
+                    <span class="tag">彩色妆容</span>
+                    <span class="tag">二次元</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="portfolio-item">
+            <img class="portfolio-img" src="../image/zhuangzao2.png">
+            <div class="portfolio-info">
+                <div class="portfolio-name">动漫角色妆容设计</div>
+                <div class="portfolio-desc">原创二次元角色形象、配色、服饰细节与整体风格设计</div>
+                <div class="portfolio-tags">
+                    <span class="tag">二次元</span>
+                    <span class="tag">角色</span>
+                    <span class="tag">视觉</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="portfolio-item">
+            <img class="portfolio-img" src="../image/zhuangzao3.png">
+            <div class="portfolio-info">
+                <div class="portfolio-name">二次元仿妆伊雷娜</div>
+                <div class="portfolio-desc">灰白长发，琉璃色的眼瞳，披着黑色长袍，戴着三角帽，胸口别有象征魔女的胸针“星形胸饰”。</div>
+                <div class="portfolio-tags">
+                    <span class="tag">cos</span>
+                    <span class="tag">仿妆</span>
+                    <span class="tag">二次元</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="portfolio-item">
+            <img class="portfolio-img" src="../image/zhuangzao4.png">
+            <div class="portfolio-info">
+                <div class="portfolio-name">王者角色</div>
+                <div class="portfolio-desc">二次元美妆Cosplay</div>
+                <div class="portfolio-tags">
+                    <span class="tag">cos</span>
+                    <span class="tag">仿妆</span>
+                    <span class="tag">角色</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="portfolio-item">
+            <img class="portfolio-img" src="../image/zhuangzao5.png">
+            <div class="portfolio-info">
+                <div class="portfolio-name">二次元风格</div>
+                <div class="portfolio-desc">深棕渐变红的短发、精致的狐耳发饰、
+                    标志性的绿色眼眸，服饰以棕白为主色调，搭配醒目的红色领结与飘带，
+                    整体是典型的东方幻想风二次元造型。</div>
+                <div class="portfolio-tags">
+                    <span class="tag">仿妆</span>
+                    <span class="tag">二次元</span>
+                    <span class="tag">角色</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="portfolio-item">
+            <img class="portfolio-img" src="../image/zhuangzao6.png">
+            <div class="portfolio-info">
+                <div class="portfolio-name">樱岛麻衣cos</div>
+                <div class="portfolio-desc">黑长直齐刘海发型、标志性的白色发卡、紫色眼眸，身着卡其色西装外套+白色内搭</div>
+                <div class="portfolio-tags">
+                    <span class="tag">二次元</span>
+                    <span class="tag">角色</span>
+                    <span class="tag">视觉</span>
+                </div>
+            </div>
+        </div>
+        <div class="portfolio-item">
+            <img class="portfolio-img" src="../image/zhuangzao7.png">
+            <div class="portfolio-info">
+                <div class="portfolio-name">极光cos</div>
+                <div class="portfolio-desc">留着齐肩的灰白色短发，额前有刘海遮挡部分视线，
+                    搭配黑色发带，眼妆精致，唇色柔和</div>
+                <div class="portfolio-tags">
+                    <span class="tag">美妆</span>
+                    <span class="tag">角色</span>
+                    <span class="tag">二次元</span>
+                </div>
+            </div>
+        </div>
+        <div class="portfolio-item">
+            <img class="portfolio-img" src="../image/zhuangzao8.png">
+            <div class="portfolio-info">
+                <div class="portfolio-name">王亿cos</div>
+                <div class="portfolio-desc">佩戴一副黑框圆框眼镜，增添了斯文感;
+                    嘴角带着浅浅的笑意，神态狡黠又温柔。</div>
+                <div class="portfolio-tags">
+                    <span class="tag">漫画</span>
+                    <span class="tag">仿妆</span>
+                    <span class="tag">角色</span>
+                </div>
+            </div>
+        </div>
+        <div class="portfolio-item">
+            <img class="portfolio-img" src="../image/zhuangzao9.png">
+            <div class="portfolio-info">
+                <div class="portfolio-name">古风神女、二次元甜妹</div>
+                <div class="portfolio-desc">整体精致柔和，又带着一丝魅惑感，非常适合古风或狐系、神女类角色</div>
+                <div class="portfolio-tags">
+                    <span class="tag">梦幻</span>
+                    <span class="tag">二次元仿妆</span>
+                    <span class="tag">古风</span>
+                </div>
+            </div>
+        </div>
+        <div class="portfolio-item">
+            <img class="portfolio-img" src="../image/zhuangzao10.png">
+            <div class="portfolio-info">
+                <div class="portfolio-name">春日野穹cos</div>
+                <div class="portfolio-desc">妆感上追求清透自然，仿佛天生的纯净感，完美贴合
+                    角色“需要被保护”的人设。</div>
+                <div class="portfolio-tags">
+                    <span class="tag">易碎感</span>
+                    <span class="tag">雾面妆效</span>
+                    <span class="tag">角色</span>
+                </div>
+            </div>
+        </div>
+        <div class="portfolio-item">
+            <img class="portfolio-img" src="../image/zhuangzao11.png">
+            <div class="portfolio-info">
+                <div class="portfolio-name">春日野穹cos</div>
+                <div class="portfolio-desc">佩戴一副黑框圆框眼镜，增添了斯文感;
+                    嘴角带着浅浅的笑意，神态狡黠又温柔。</div>
+                <div class="portfolio-tags">
+                    <span class="tag">甜欲</span>
+                    <span class="tag">仿妆</span>
+                    <span class="tag">二次元</span>
+                </div>
+            </div>
+        </div>
+        <div class="portfolio-item">
+            <img class="portfolio-img" src="../image/zhuangzao12.png">
+            <div class="portfolio-info">
+                <div class="portfolio-name">精灵系天使类角色cos</div>
+                <div class="portfolio-desc">在保留角色空灵气质的同时，注入了强烈的冷艳与高贵感，
+                    完美适配金发精灵、天使、神女等带有神性与距离感的角色</div>
+                <div class="portfolio-tags">
+                    <span class="tag">高贵冷艳</span>
+                    <span class="tag">空灵圣洁</span>
+                    <span class="tag">二次元</span>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+
+</body>
+
+</html>

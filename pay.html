@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>妆ciallo - 支付页面</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, sans-serif
+    }
+
+    body {
+      background: #fdf6f9;
+      max-width: 450px;
+      margin: 0 auto;
+      padding-bottom: 40px
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 15px
+    }
+
+    .back {
+      color: #d63384;
+      text-decoration: none;
+      font-size: 15px
+    }
+
+    .title {
+      font-size: 17px;
+      font-weight: 500
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 20px;
+      margin: 10px 15px 20px;
+      padding: 24px;
+      box-shadow: 0 4px 12px rgba(214, 51, 132, .06)
+    }
+
+    .price {
+      text-align: center;
+      font-size: 42px;
+      font-weight: bold;
+      color: #d63384;
+      margin: 10px 0 20px
+    }
+
+    .countdown {
+      background: #fff0f6;
+      color: #d63384;
+      padding: 12px;
+      border-radius: 12px;
+      text-align: center;
+      margin-bottom: 20px
+    }
+
+    #time {
+      font-weight: bold
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid #f5f5f5
+    }
+
+    .row:last-child {
+      border-bottom: none
+    }
+
+    .label {
+      color: #666
+    }
+
+    .value {
+      font-weight: 500
+    }
+
+    .pay-title {
+      margin: 20px 15px 10px;
+      font-size: 16px
+    }
+
+    .pay-item {
+      display: flex;
+      align-items: center;
+      padding: 14px;
+      background: #fff;
+      border-radius: 16px;
+      margin: 0 15px 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, .03)
+    }
+
+    .pay-item img {
+      width: 36px;
+      height: 36px;
+      margin-right: 12px;
+      border-radius: 8px
+    }
+
+    .pay-name {
+      flex: 1;
+      font-size: 16px
+    }
+
+    .radio {
+      width: 18px;
+      height: 18px;
+      border: 2px solid #ddd;
+      border-radius: 50%
+    }
+
+    .pay-btn {
+      display: block;
+      width: calc(100% - 30px);
+      margin: 30px 15px 0;
+      padding: 16px;
+      border-radius: 16px;
+      background: #07c160;
+      color: #fff;
+      font-size: 17px;
+      border: none;
+      text-align: center
+    }
+
+    /* 支付成功弹窗 */
+    .success-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+    }
+
+    .success-content {
+      background: white;
+      width: 85%;
+      max-width: 320px;
+      border-radius: 12px;
+      padding: 40px 30px;
+      text-align: center;
+    }
+
+    .success-icon {
+      width: 60px;
+      height: 60px;
+      background: #07c160;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 32px;
+      color: white;
+    }
+
+    .success-title {
+      font-size: 22px;
+      color: #07c160;
+      margin-bottom: 10px;
+    }
+
+    .success-desc {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 30px;
+    }
+
+    .success-btn {
+      width: 100%;
+      padding: 12px;
+      background: #07c160;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    /* 工具类 */
+    .hidden {
+      display: none !important;
+    }
+
+    .flex {
+      display: flex !important;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="qrcodePage">
+    <div class="header">
+      <a href="../html/reserved.html " class="back">← 返回预约</a>
+      <div class="title">确认支付</div>
+      <div></div>
+    </div>
+
+    <div class="card">
+      <div class="price">¥ 128.00</div>
+      <div class="countdown">请在 <span id="time">15:00</span> 内完成支付</div>
+      <!-- <div class="row"><span class="label">妆娘</span><span class="value">阿玖</span></div> -->
+      <div class="row"><span class="label">项目</span><span class="value">COS妆造+造型</span></div>
+      <div class="row"><span class="label">时间</span><span class="value">2026-03-04 10:00</span></div>
+    </div>
+
+    <div class="pay-title">选择支付方式</div>
+    <div class="pay-item">
+      <img src="../image/Wechat.png">
+
+      <div class="pay-name">微信支付</div>
+      <input type="radio" name="payMethod" value="alipay">
+      <!-- <div class="radio" name="payMethod" value="Wechat"></div> -->
+    </div>
+    <div class="pay-item">
+      <img src="https://www.alipay.com/favicon.ico">
+      <div class="pay-name">支付宝</div>
+      <input type="radio" name="payMethod" value="Wechat">
+      <!-- <div class="radio"></div> -->
+    </div>
+    <div class="pay-item">
+      <img src="../image/QQ.png">
+      <div class="pay-name">QQ钱包</div>
+      <input type="radio" name="payMethod" value="QQpay">
+      <!-- <div class="radio"></div> -->
+    </div>
+
+    <button class="pay-btn" id="payBtn">立即支付</button>
+  </div>
+  <!-- 支付成功弹窗 -->
+  <div class="success-modal" id="successModal">
+    <div class="success-content">
+      <div class="success-icon">✓</div>
+      <h2 class="success-title">支付成功</h2>
+      <p class="success-desc">您的交易已完成</p>
+      <a href="../html/saoma.html"><button class="success-btn" id="successBtn">返回重新扫码</button></a>
+    </div>
+  </div>
+
+
+  <script>
+    // 倒计时
+    let m = 14, s = 59
+    const t = document.getElementById('time')
+    const it = setInterval(() => {
+      s--
+      if (s < 0) { s = 59; m-- }
+      if (m < 0) {
+        clearInterval(it)
+        t.textContent = '已超时'
+        document.getElementById('pay').disabled = true
+        return
+      }
+      t.textContent = `${m.toString().padStart(2, 0)}:${s.toString().padStart(2, 0)}`
+    }, 1000)
+
+    // 点击立即支付 → 弹出成功弹窗
+    payBtn.addEventListener('click', () => {
+      if (!payBtn.disabled) {
+        document.getElementById('successModal').classList.add('flex');
+      }
+    });
+
+    // 关闭成功弹窗
+    document.getElementById('successBtn').addEventListener('click', () => {
+      document.getElementById('successModal').classList.remove('flex');
+    });
+
+    // 返回预约页（可修改为实际跳转地址）
+    document.getElementById('backBtn').addEventListener('click', (e) => {
+      e.preventDefault();
+      // 替换为你的预约页面地址，例如：window.location.href = 'booking.html';
+      alert('返回预约页面');
+    });
+    
+  </script>>
+</body>
+
+</html>

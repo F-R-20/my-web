@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>妆ciallo - 二次元妆造预约平台</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+
+        body {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background: #fdf6fb;
+        }
+
+        /* 封面容器 */
+        .cover-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+        }
+        /* 背景图（二次元风格） */
+        .cover-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+            filter: brightness(0.75);
+        }
+
+        /* 标题区域 */
+        .title-box {
+            margin-bottom: 40px;
+            text-shadow: 0 0 10px rgba(0,0,0,0.5);
+        }
+
+        .main-title {
+            font-size: 52px;
+            letter-spacing: 4px;
+            margin-bottom: 10px;
+            color: #ffebf7;
+        }
+
+        .sub-title {
+            font-size: 20px;
+            color: #f8d1e7;
+        }
+
+        /* 进入按钮 */
+        .enter-btn {
+            padding: 14px 40px;
+            font-size: 18px;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(135deg, #ff87b5, #ff5799);
+            color: #fff;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(255, 87, 153, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .enter-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(255, 87, 153, 0.5);
+            background: linear-gradient(135deg, #ff99c2, #ff69a6);
+        }
+
+        /* 底部小字 */
+        .footer-text {
+            position: absolute;
+            bottom: 25px;
+            font-size: 14px;
+            color: rgba(255,255,255,0.8);
+        }
+    </style>
+</head>
+<body>
+
+<div class="cover-container">
+    <!-- 二次元封面背景图（可替换成你自己的图） -->
+    <img class="cover-bg" src="../image/cover.png" alt="二次元妆造封面">
+
+    <div class="title-box">
+        <h1 class="main-title">妆 ciallo</h1>
+        <p class="sub-title">二次元妆造 · 一站式预约平台</p >
+    </div>
+
+    <a href="../html/index.html"><button class="enter-btn" id="enterBtn">点击进入官网</button></a>
+
+    <div class="footer-text">© 2026 妆ciallo · 专属你的二次元变妆空间</div>
+</div>
+
+<script>
+    // 点击进入网站逻辑
+    const enterBtn = document.getElementById('enterBtn');
+    enterBtn.addEventListener('click', function() {
+        alert('成功进入首页！');
+        // 真实使用：
+        // window.location.href = "你的首页地址";
+    });
+</script>
+
+</body>
+</html>
